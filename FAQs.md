@@ -12,4 +12,5 @@
 
     No. Currently, there are no plans to add support for the bind methods since you can easily create an SQL statement with variables by simply creating a String with the appropriate variable values inserted where necessary. For example:
 
-    `let sql = "SELECT * FROM clients WHERE name=\(name)"`
+    `let name = "John"`  
+     `let sql = "SELECT * FROM clients WHERE name=\(name)"`

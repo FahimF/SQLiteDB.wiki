@@ -7,3 +7,9 @@
     * [SQLiteStudio](http://sqlitestudio.pl/)
     * [MesaSQLite](http://www.desertsandsoftware.com/wordpress/?page_id=17)
     * [SQLiteManager](http://www.sqlabs.com/)
+
+* Do you plan to add support for SQLite's bind API methods?
+
+    No. Currently, there are no plans to add support for the bind methods since you can easily create an SQL statement with variables by simply creating a String with the appropriate variable values inserted where necessary. For example:
+
+    `let sql = "SELECT * FROM clients WHERE name=\(name)"`

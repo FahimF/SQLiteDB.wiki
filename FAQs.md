@@ -12,5 +12,11 @@
 
     No. Currently, there are no plans to add support for the bind methods since you can easily create an SQL statement with variables by simply creating a String with the appropriate variable values inserted where necessary. For example:
 
-    `let name = "John"`  
-     `let sql = "SELECT * FROM clients WHERE name=\(name)"`
+        let name = "John"  
+        let sql = "SELECT * FROM clients WHERE name=\(name)"  
+
+* Nothing's working after the latest Xcode 6 beta! What do I do?
+
+    Since Swift is still heavily under development by Apple, things will change and this can result in things breaking. I will be fixing SQLiteDB to comply with the latest Apple changes as soon as I can. So first check if I've actually pushed in some changes since the last time first :)
+
+    If I haven't fixed the issues yet, please be patient. I'll fix them as soon as I can.

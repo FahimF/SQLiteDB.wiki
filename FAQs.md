@@ -15,6 +15,10 @@
         let name = "John"  
         let sql = "SELECT * FROM clients WHERE name=\(name)"  
 
+* Can you explain the Swift functionality/code that you've used in SQLiteDB?
+
+    I released SQLiteDB so that it can be of use to others who are facing the same issues in interfacing with SQLite databases using Swift. But unfortunately, I do not have the time to explain Swift functionality to you. Please go through the relevant Apple documentation such as [this](https://developer.apple.com/library/prerelease/ios/documentation/Swift/Conceptual/Swift_Programming_Language/index.html#//apple_ref/doc/uid/TP40014097).
+
 * Nothing's working after the latest Xcode 6 beta! What do I do?
 
     Since Swift is still heavily under development by Apple, things will change and this can result in things breaking. I will be fixing SQLiteDB to comply with the latest Apple changes as soon as I can. So first check if I've actually pushed in some changes since the last time first :)

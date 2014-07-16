@@ -15,6 +15,14 @@
         let name = "John"  
         let sql = "SELECT * FROM clients WHERE name='\(name)'"  
 
+* But what about strings with single quotes in them, like `John's Name`? How can you insert them via `SQLiteDB` without using the bind API calls?
+
+    That's what the `esc` method in `SQLiteDB` is for :) That method returns a quoted *and* escaped string - so you don't have to even enclose the resulting string in quotes like in the above example. Here's an example:
+
+        let db = SQLiteDB.sharedInstance()
+        let name = db.esc("John's Name")
+        let sql = "SELECT * FROM clients WHERE name=\(name)"
+
 * Can you explain the Swift functionality/code that you've used in SQLiteDB?
 
     I released SQLiteDB so that it can be of use to others who are facing the same issues in interfacing with SQLite databases using Swift. But unfortunately, I do not have the time to explain Swift functionality to you. Please go through the relevant Apple documentation such as [this](https://developer.apple.com/library/prerelease/ios/documentation/Swift/Conceptual/Swift_Programming_Language/index.html#//apple_ref/doc/uid/TP40014097).

@@ -25,7 +25,7 @@
 
 * When I build and run my project which uses SQLiteDB, I get an error in the console which says: "SQLiteDB - failed to copy writable version of DB!". What's wrong?
 
-    That error message is usually an indication that you didn't include an SQLite file with the appropriate name (`data.db`, as mentioned in the documentation) in your project, or, that you did include and SQLite file but it was not set to be copied to the device as part of a project target.
+    That error message is usually an indication that you didn't include an SQLite file with the appropriate name (`data.db`, as mentioned in the documentation) in your project, or, that you did include an SQLite file but it was not set to be copied to the device as part of a project target.
 
 * Can you explain the Swift functionality/code that you've used in SQLiteDB?
 

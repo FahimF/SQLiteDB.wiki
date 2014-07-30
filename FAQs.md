@@ -23,6 +23,10 @@
         let name = db.esc("John's Name")
         let sql = "SELECT * FROM clients WHERE name=\(name)"
 
+* When I build and run my project which uses SQLiteDB, I get an error in the console which says: "SQLiteDB - failed to copy writable version of DB!". What's wrong?
+
+    That error message is usually an indication that you didn't include an SQLite file with the appropriate name (`data.db`, as mentioned in the documentation) in your project, or, that you did include and SQLite file but it was not set to be copied to the device as part of a project target.
+
 * Can you explain the Swift functionality/code that you've used in SQLiteDB?
 
     I released SQLiteDB so that it can be of use to others who are facing the same issues in interfacing with SQLite databases using Swift. But unfortunately, I do not have the time to explain Swift functionality to you. Please go through the relevant Apple documentation such as [this](https://developer.apple.com/library/prerelease/ios/documentation/Swift/Conceptual/Swift_Programming_Language/index.html#//apple_ref/doc/uid/TP40014097).

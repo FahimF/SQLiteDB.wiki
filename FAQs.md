@@ -23,6 +23,24 @@
         let name = db.esc("John's Name")
         let sql = "SELECT * FROM clients WHERE name=\(name)"
 
+* When I run a query, the results seem to be an array of `SQLRow`. How do I get at the actual data?
+
+    As mentioned in the read me, an `SQLiteDB` query returns an array of `SQLRow` objects. Each `SQLRow` object contains one or more `SQLColumn` objects for each column of data. You can access the `SQLColumn` objects by subscripting the `SQLRow` object based on the column name:
+
+        let arr = db.query("SELECT * FROM products")
+        let row = arr[0]
+        let col = arr["name"]
+
+    But the above only returns an `SQLColumn` object in the `col` variable. How do you get a `String` value? Or a value as some other data type like `Int`, `Double` etc.?
+
+    If you check the code for `SQLColumn`, you'll notice that it has built-in variables for returning the underlying data as a specific type - `string`, `integer`, `asDouble`, `data`, and `date`. These variables return the column's value as a native data type - like this:
+
+        let str = col.string
+
+    The above returns the value of the `SQLColumn` object named `col` as a `String`.
+
+    **Note:** Currently, the various data type methods for `SQLColumn` return data for a given type only if the underlying SQLite database column was of that type. The methods do not convert from one type to another. For instance, if tye acutal data in the SQLite database was an integer value, then you will not get a `String` representation of the data by using `SQLColumn`'s `string` variable. You'll simply get an empty string.
+
 * When I build and run my project which uses SQLiteDB, I get an error in the console which says: "SQLiteDB - failed to copy writable version of DB!". Or, I get an alert in the application which says: "failed to prepare SQL: Error: out of memory". What's wrong?
 
     That error message is usually an indication that you didn't include an SQLite file with the appropriate name (`data.db`, as mentioned in the documentation) in your project, or, that you did include an SQLite file but it was not set to be copied to the device as part of a project target.

@@ -39,7 +39,7 @@
 
     The above returns the value of the `SQLColumn` object named `col` as a `String`.
 
-    **Note:** Currently, the various data type methods for `SQLColumn` return data for a given type only if the underlying SQLite database column was of that type. The methods do not convert from one type to another. For instance, if tye acutal data in the SQLite database was an integer value, then you will not get a `String` representation of the data by using `SQLColumn`'s `string` variable. You'll simply get an empty string.
+    **Note:** Currently, the various data type methods for `SQLColumn` return data for a given type only if the underlying SQLite database column was of that type. The methods do not convert from one type to another. For instance, if the acutal data in the SQLite database was an integer value, then you will not get a `String` representation of the data by using `SQLColumn`'s `string` variable. You'll simply get an empty string.
 
 * When I build and run my project which uses SQLiteDB, I get an error in the console which says: "SQLiteDB - failed to copy writable version of DB!". Or, I get an alert in the application which says: "failed to prepare SQL: Error: out of memory". What's wrong?
 

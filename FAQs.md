@@ -33,13 +33,13 @@
 
     But the above only returns an `SQLColumn` object in the `col` variable. How do you get a `String` value? Or a value as some other data type like `Int`, `Double` etc.?
 
-    If you check the code for `SQLColumn`, you'll notice that it has built-in variables for returning the underlying data as a specific type - `string`, `integer`, `asDouble`, `data`, and `date`. These variables return the column's value as a native data type - like this:
+    If you check the code for `SQLColumn`, you'll notice that it has built-in methods for returning the data as a specific type - `asString`, `asInt`, `asDouble`, `asData`, and `asDate`. You can call these methods like this:
 
-        let str = col.string
+        let str = col.asString()
 
     The above returns the value of the `SQLColumn` object named `col` as a `String`.
 
-    **Note:** Currently, the various data type methods for `SQLColumn` return data for a given type only if the underlying SQLite database column was of that type. The methods do not convert from one type to another. For instance, if the acutal data in the SQLite database was an integer value, then you will not get a `String` representation of the data by using `SQLColumn`'s `string` variable. You'll simply get an empty string.
+    **Note:** The various data type methods for `SQLColumn` try their best to return the stored value as the specified type, even if the value was not stored in the database as that particular data type. As you can understand, all cross-type conversions will not work. So sometimes, you might receive an invalid value. So make sure to check your code when asking for a type other than how the data is stored in the database.
 
 * When I build and run my project which uses SQLiteDB, I get an error in the console which says: "SQLiteDB - failed to copy writable version of DB!". Or, I get an alert in the application which says: "failed to prepare SQL: Error: out of memory". What's wrong?
 

@@ -8,34 +8,29 @@
     * [MesaSQLite](http://www.desertsandsoftware.com/wordpress/?page_id=17)
     * [SQLiteManager](http://www.sqlabs.com/)
 
-* Do you plan to add support for SQLite's bind API methods?
+* How about strings with single quotes in them, like `John's Name`? How can you insert them in to an SQLite database?
 
-    No. Currently, there are no plans to add support for the bind methods since you can easily create an SQL statement with variables by simply creating a String with the appropriate variable values inserted where necessary. For example:
-
-        let name = "John"  
-        let sql = "SELECT * FROM clients WHERE name='\(name)'"  
-
-* But what about strings with single quotes in them, like `John's Name`? How can you insert them via `SQLiteDB` without using the bind API calls?
-
-    That's what the `esc` method in `SQLiteDB` is for :) That method returns a quoted *and* escaped string - so you don't have to even enclose the resulting string in quotes like in the above example. Here's an example:
+    Simply use the `parameters` parameter which is there for both the `query` and `execute` methods. Here's an example:
 
         let db = SQLiteDB.sharedInstance()
-        let name = db.esc("John's Name")
-        let sql = "SELECT * FROM clients WHERE name=\(name)"
+        let name = "John's Name"
+        let sql = "SELECT * FROM clients WHERE name=?"
+        let data = db.query(sql, parameters:[name])
 
 * When I run a query, the results seem to be an array of `SQLRow`. How do I get at the actual data?
 
     As mentioned in the read me, an `SQLiteDB` query returns an array of `SQLRow` objects. Each `SQLRow` object contains one or more `SQLColumn` objects for each column of data. You can access the `SQLColumn` objects by subscripting the `SQLRow` object based on the column name:
 
-        let arr = db.query("SELECT * FROM products")
-        let row = arr[0]
-        let col = arr["name"]
+        if let arr = db.query("SELECT * FROM products") {
+            let row = arr[0]
+            let col = arr["name"]
+        }
 
     But the above only returns an `SQLColumn` object in the `col` variable. How do you get a `String` value? Or a value as some other data type like `Int`, `Double` etc.?
 
     If you check the code for `SQLColumn`, you'll notice that it has built-in methods for returning the data as a specific type - `asString`, `asInt`, `asDouble`, `asData`, and `asDate`. You can call these methods like this:
 
-        let str = col.asString()
+        let str = col?.asString()
 
     The above returns the value of the `SQLColumn` object named `col` as a `String`.
 

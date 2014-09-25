@@ -48,6 +48,12 @@
 
     Originally, some additional `String` methods were provided as part of the `SQLiteDB.swift` file. They have now been moved to their own separate `String-Extras.swift` file. When new files are added to the source, remember to add them to your own project as well. If you only use the original files, you will get errors.
 
+* Will SQLiteDB work under OS X?
+
+    As of the 25th of September 2014, it mostly should. I do not use SQLiteDB myself under OS X and so the changes are experimental at the moment. They might also require some additional code changes/updates on your part to get it working correctly. 
+
+    Do note that I will not be updating the code to fix new bugs due to changes to the Swift language as quickly as I do with iOS, for OS X compatibility.
+
 * Can you explain the Swift functionality/code that you've used in SQLiteDB?
 
     I released SQLiteDB so that it can be of use to others who are facing the same issues in interfacing with SQLite databases using Swift. But unfortunately, I do not have the time to explain Swift functionality to you. Please go through the relevant Apple documentation such as [this](https://developer.apple.com/library/prerelease/ios/documentation/Swift/Conceptual/Swift_Programming_Language/index.html#//apple_ref/doc/uid/TP40014097).

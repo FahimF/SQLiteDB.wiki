@@ -27,7 +27,7 @@
         db.query("SELECT * FROM products", completion:{
             (arr:[SQLRow]?)->Void in
             let row = arr[0]
-            let col = arr["name"]
+            let col = row["name"]
         })
 
     But the above only returns an `SQLColumn` object in the `col` variable. How do you get a `String` value? Or a value as some other data type like `Int`, `Double` etc.?

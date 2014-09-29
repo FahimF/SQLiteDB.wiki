@@ -15,20 +15,15 @@
         let db = SQLiteDB.sharedInstance()
         let name = "John's Name"
         let sql = "SELECT * FROM clients WHERE name=?"
-        db.query(sql, parameters:[name], completion:{
-            (data:[SQLRow]?)->Void in
-            // Do something with the fetched data
-        })
+        let data = db.query(sql, parameters:[name])
 
 * When I run a query, the results seem to be an array of `SQLRow`. How do I get at the actual data?
 
     As mentioned in the read me, an `SQLiteDB` query returns an array of `SQLRow` objects. Each `SQLRow` object contains one or more `SQLColumn` objects for each column of data. You can access the `SQLColumn` objects by subscripting the `SQLRow` object based on the column name:
 
-        db.query("SELECT * FROM products", completion:{
-            (arr:[SQLRow]?)->Void in
-            let row = arr[0]
-            let col = row["name"]
-        })
+        let arr = db.query("SELECT * FROM products")
+        let row = arr[0]
+        let col = row["name"]
 
     But the above only returns an `SQLColumn` object in the `col` variable. How do you get a `String` value? Or a value as some other data type like `Int`, `Double` etc.?
 

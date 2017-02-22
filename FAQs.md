@@ -12,28 +12,22 @@
 
     Simply use the `parameters` parameter which is there for both the `query` and `execute` methods. Here's an example:
 
-        let db = SQLiteDB.sharedInstance()
+        let db = SQLiteDB.shared
         let name = "John's Name"
         let sql = "SELECT * FROM clients WHERE name=?"
-        let data = db.query(sql, parameters:[name])
+        let data = db.query(sql:sql, parameters:[name])
 
-* When I run a query, the results seem to be an array of `SQLRow`. How do I get at the actual data?
+* When I run a query, the results seem to be an array of Swift Dictionaries. How do I get at the actual data?
 
-    As mentioned in the read me, an `SQLiteDB` query returns an array of `SQLRow` objects. Each `SQLRow` object contains one or more `SQLColumn` objects for each column of data. You can access the `SQLColumn` objects by subscripting the `SQLRow` object based on the column name:
+    As mentioned in the read me, an `SQLiteDB` query returns an array of Dictionaries. Each Dictionary contains one or more key-value pairs for each column of data. You can access the data for a given column by subscripting the Dictionary based on the column name:
 
-        let arr = db.query("SELECT * FROM products")
+        let arr = db.query(sql:"SELECT * FROM products")
         let row = arr[0]
-        let col = row["name"]
+        let col = row["name"] as? String
 
-    But the above only returns an `SQLColumn` object in the `col` variable. How do you get a `String` value? Or a value as some other data type like `Int`, `Double` etc.?
+* How do I check the contents of the database in my app so that I can make sure that the data is correct?
 
-    If you check the code for `SQLColumn`, you'll notice that it has built-in methods for returning the data as a specific type - `asString`, `asInt`, `asDouble`, `asData`, and `asDate`. You can call these methods like this:
-
-        let str = col?.asString()
-
-    The above returns the value of the `SQLColumn` object named `col` as a `String`.
-
-    **Note:** The various data type methods for `SQLColumn` try their best to return the stored value as the specified type, even if the value was not stored in the database as that particular data type. As you can understand, all cross-type conversions will not work. So sometimes, you might receive an invalid value. So make sure to check your code when asking for a type other than how the data is stored in the database.
+    If you look at the SQLiteDB source, you’ll notice that a copy of the DB is made to the Documents folder on the device. So, you just need to find the simulator location on your hard drive (you can use [SimPholders](https://simpholders.com/) or a similar app to do this easily - or you can dump the Documents folder path to the console via your app when you start the app) and then look inside the Documents folder at that location. There should be a data.db file there and that’s the SQLite database that you’re looking for.
 
 * When I build and run my project which uses SQLiteDB, I get an error in the console which says: "SQLiteDB - failed to copy writable version of DB!". Or, I get an alert in the application which says: "failed to prepare SQL: Error: out of memory". What's wrong?
 

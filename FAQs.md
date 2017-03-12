@@ -33,10 +33,6 @@
 
     That error message is usually an indication that you didn't include an SQLite file with the appropriate name (`data.db`, as mentioned in the documentation) in your project, or, that you did include an SQLite file but it was not set to be copied to the device as part of a project target by assigning a project target to the database file as mentioned in the read me.
 
-* I used SQLiteDB before but after an update I get an error saying "`String` does not have a member `positionOf`" - what's wrong?
-
-    Originally, some additional `String` methods were provided as part of the `SQLiteDB.swift` file. They have now been moved to their own separate `String-Extras.swift` file. When new files are added to the source, remember to add them to your own project as well. If you only use the original files, you will get errors.
-
 * Will SQLiteDB work under OS X?
 
     As of the 25th of September 2014, it mostly should. I do not use SQLiteDB myself under OS X and so the changes are experimental at the moment. They might also require some additional code changes/updates on your part to get it working correctly. 
